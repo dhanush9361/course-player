@@ -17,11 +17,11 @@
       class="hidden items-center gap-1 rounded-full bg-[#f5f5f5] px-4 py-2 text-[13px] text-[#686868] lg:flex"
       aria-label="Main navigation"
     >
-      <a class="whitespace-nowrap rounded-full px-3 py-2 transition-colors xl:px-5 hover:text-[#405edb]" routerLink="/vativa-home" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="text-[#6279e7]">Home</a>
-      <a class="whitespace-nowrap rounded-full px-3 py-2 transition-colors xl:px-5 hover:text-[#6279e7]" routerLink="/about-us" routerLinkActive="text-[#6279e7]">About Us</a>
-      <a class="whitespace-nowrap rounded-full px-3 py-2 transition-colors xl:px-5 hover:text-[#6279e7]" routerLink="/vativa-home/services" routerLinkActive="text-[#6279e7]" (click)="$any($event.target).ownerDocument.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })">Our Service</a>
-      <a class="whitespace-nowrap rounded-full px-3 py-2 transition-colors xl:px-5 hover:text-[#6279e7]" routerLink="/plans" routerLinkActive="text-[#6279e7]">Plans</a>
-      <a class="whitespace-nowrap rounded-full px-3 py-2 transition-colors xl:px-5 hover:text-[#6279e7]" routerLink="/contact-us" routerLinkActive="text-[#6279e7]">Contact Us</a>
+      <a class="whitespace-nowrap rounded-full px-3 py-2 transition-colors xl:px-5 hover:text-[#0e93a6]" routerLink="/vativa-home" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="text-[#12ABC0]">Home</a>
+      <a class="whitespace-nowrap rounded-full px-3 py-2 transition-colors xl:px-5 hover:text-[#12ABC0]" routerLink="/about-us" routerLinkActive="text-[#12ABC0]">About Us</a>
+      <a class="whitespace-nowrap rounded-full px-3 py-2 transition-colors xl:px-5 hover:text-[#12ABC0]" routerLink="/vativa-home/services" routerLinkActive="text-[#12ABC0]" (click)="$any($event.target).ownerDocument.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })">Our Service</a>
+      <a class="whitespace-nowrap rounded-full px-3 py-2 transition-colors xl:px-5 hover:text-[#12ABC0]" routerLink="/plans" routerLinkActive="text-[#12ABC0]">Plans</a>
+      <a class="whitespace-nowrap rounded-full px-3 py-2 transition-colors xl:px-5 hover:text-[#12ABC0]" routerLink="/contact-us" routerLinkActive="text-[#12ABC0]">Contact Us</a>
     </nav>
 
     <div class="hidden shrink-0 items-center gap-2 lg:flex">
@@ -31,14 +31,14 @@
         href="https://zcal.co/lms-support"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex h-[46px] items-center justify-center whitespace-nowrap rounded-full bg-[#5268d4] px-4 text-xs font-medium text-white shadow-sm transition-colors hover:bg-[#455bc2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6079e8] lg:px-6"
+        class="inline-flex h-[46px] items-center justify-center whitespace-nowrap rounded-full bg-[#12ABC0] px-4 text-xs font-medium text-white shadow-sm transition-colors hover:bg-[#0e93a6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12ABC0] lg:px-6"
       >
         Get in Touch
       </a>
 
       <!-- Login -->
       <a
-        class="inline-flex h-[46px] w-auto items-center justify-center whitespace-nowrap rounded-full border border-[#5268d4] px-4 xl:w-[100px] text-xs font-medium text-[#5268d4] shadow-sm transition-colors hover:bg-[#f4f6ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6079e8]"
+        class="inline-flex h-[46px] w-auto items-center justify-center whitespace-nowrap rounded-full border border-[#12ABC0] px-4 xl:w-[100px] text-xs font-medium text-[#12ABC0] shadow-sm transition-colors hover:bg-[#e8f7f8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12ABC0]"
         routerLink="/auth"
         [queryParams]="{ view: 'login' }"
       >
@@ -47,7 +47,7 @@
 
       <!-- Sign Up -->
       <a
-        class="inline-flex h-[46px] w-auto items-center justify-center whitespace-nowrap rounded-full border border-[#5268d4] px-4 xl:w-[100px] text-xs font-medium text-[#5268d4] shadow-sm transition-colors hover:bg-[#f4f6ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6079e8]"
+        class="inline-flex h-[46px] w-auto items-center justify-center whitespace-nowrap rounded-full border border-[#12ABC0] px-4 xl:w-[100px] text-xs font-medium text-[#12ABC0] shadow-sm transition-colors hover:bg-[#e8f7f8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12ABC0]"
         routerLink="/auth"
       >
         Sign Up
@@ -55,7 +55,7 @@
     </div>
 
     <button
-      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e7e7e7] text-[#4f4f4f] transition-colors hover:bg-[#f5f5f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6079e8] lg:hidden"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e7e7e7] text-[#4f4f4f] transition-colors hover:bg-[#f5f5f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12ABC0] lg:hidden"
       type="button"
       [attr.aria-expanded]="menuOpen()"
       aria-controls="mobile-navigation"
@@ -71,18 +71,18 @@
         class="absolute inset-x-5 top-full flex flex-col gap-1 rounded-2xl border border-[#ededed] bg-white p-3 text-sm shadow-lg lg:hidden"
         aria-label="Mobile navigation"
       >
-        <a class="rounded-xl px-4 py-3 hover:bg-[#f7f7f7]" routerLink="/vativa-home" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="text-[#4f62c8]" (click)="closeMenu()">Home</a>
-        <a class="rounded-xl px-4 py-3 hover:bg-[#f7f7f7]" routerLink="/about-us" routerLinkActive="text-[#4f62c8]" (click)="closeMenu()">About Us</a>
-        <a class="rounded-xl px-4 py-3 hover:bg-[#f7f7f7]" routerLink="/vativa-home/services" routerLinkActive="text-[#4f62c8]" (click)="$any($event.target).ownerDocument.getElementById('services')?.scrollIntoView({ behavior: 'smooth' }); closeMenu()">Our Service</a>
-        <a class="rounded-xl px-4 py-3 hover:bg-[#f7f7f7]" routerLink="/plans" routerLinkActive="text-[#4f62c8]" (click)="closeMenu()">Plans</a>
-        <a class="rounded-xl px-4 py-3 hover:bg-[#f7f7f7]" routerLink="/contact-us" routerLinkActive="text-[#4f62c8]" (click)="closeMenu()">Contact Us</a>
+        <a class="rounded-xl px-4 py-3 hover:bg-[#f7f7f7]" routerLink="/vativa-home" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="text-[#12ABC0]" (click)="closeMenu()">Home</a>
+        <a class="rounded-xl px-4 py-3 hover:bg-[#f7f7f7]" routerLink="/about-us" routerLinkActive="text-[#12ABC0]" (click)="closeMenu()">About Us</a>
+        <a class="rounded-xl px-4 py-3 hover:bg-[#f7f7f7]" routerLink="/vativa-home/services" routerLinkActive="text-[#12ABC0]" (click)="$any($event.target).ownerDocument.getElementById('services')?.scrollIntoView({ behavior: 'smooth' }); closeMenu()">Our Service</a>
+        <a class="rounded-xl px-4 py-3 hover:bg-[#f7f7f7]" routerLink="/plans" routerLinkActive="text-[#12ABC0]" (click)="closeMenu()">Plans</a>
+        <a class="rounded-xl px-4 py-3 hover:bg-[#f7f7f7]" routerLink="/contact-us" routerLinkActive="text-[#12ABC0]" (click)="closeMenu()">Contact Us</a>
         <a class="rounded-xl px-4 py-3 hover:bg-[#f7f7f7]" routerLink="/auth" [queryParams]="{ view: 'login' }" (click)="closeMenu()">Login</a>
         <a class="rounded-xl px-4 py-3 hover:bg-[#f7f7f7]" routerLink="/auth" (click)="closeMenu()">Sign Up</a>
         <a
           href="https://zcal.co/lms-support"
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-xl bg-[#5268d4] px-4 py-3 text-center text-white"
+          class="rounded-xl bg-[#12ABC0] px-4 py-3 text-center text-white"
           (click)="closeMenu()"
         >
           Get in Touch

@@ -17,6 +17,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AuthService } from '../../services/auth';
 import { CheckoutService } from '../../services/checkout.service';
 import { PackageRecord, PackageService } from '../../services/package.service';
+import { PlanLoader } from './plan-loader';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -34,7 +35,7 @@ type Plan = {
 
 @Component({
   selector: 'app-plans',
-  imports: [CommonModule],
+  imports: [CommonModule, PlanLoader],
   templateUrl: './plans.html',
   styleUrl: './plans.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

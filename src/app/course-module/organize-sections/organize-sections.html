@@ -28,6 +28,25 @@
           }
           <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/50"></div>
         </div>
+        <!-- Drip Scheduling: top-left of the banner -->
+        <div class="group absolute left-2 top-2 z-10">
+          <a
+            [routerLink]="['/admin-dashboard/courses', course.id, 'organize', 'drip-scheduling']"
+            aria-label="Drip Scheduling"
+            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-white text-[#59b0c0] shadow-sm hover:bg-[#59b0c0] hover:text-white"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </a>
+          <span
+            role="tooltip"
+            class="pointer-events-none absolute left-0 top-full mt-2 whitespace-nowrap rounded-md bg-[#1f2937] px-2.5 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+          >
+            Drip Scheduling
+          </span>
+        </div>
         <!-- Course title + details -->
         <div class="absolute inset-x-7 bottom-5 max-w-[70%] text-white">
           <p class="text-sm font-medium">

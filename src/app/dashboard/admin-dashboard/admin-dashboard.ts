@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, HostListener, computed, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, HostListener, OnDestroy, computed, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, ActivatedRouteSnapshot, NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { EMPTY, interval, timer } from 'rxjs';
@@ -9,6 +9,7 @@ import { ADMIN_MENU, AdminMenuItem, isMenuVisible } from '../../config/admin-men
 import { PackageService } from '../../services/package.service';
 import { RolePageState } from '../../services/role.service';
 import { Location } from '@angular/common';   
+import { TawkChatService } from '../../services/tawk-chat';
 
 
 /** One item of the header breadcrumb. `link: null` = not clickable (current page or plain parent). */
@@ -56,7 +57,8 @@ interface SearchResult {
   styleUrl: './admin-dashboard.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AdminDashboard {
+export class AdminDashboard implements OnDestroy {
+  private readonly tawkChat = inject(TawkChatService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly activatedRoute = inject(ActivatedRoute);
@@ -91,8 +93,12 @@ goBack(): void { this.location.back(); }
     // CHANGED: was `/admin-dashboard/${route}`
     return item.activeRoutes.some((route) => path === `${this.base()}/${route}`);
   }
+    constructor() {
+    // Tawk.to – Company Admin only
+    if (this.isCompanyAdmin()) {
+      this.tawkChat.showForAdmin();
+    }
 
-  constructor() {
     // Package / role can change while the page is open (expiry, role edited by the admin):
     // re-read the permissions every 5 minutes so menus update without logging in again.
     timer(5 * 60_000, 5 * 60_000)
@@ -112,6 +118,9 @@ goBack(): void { this.location.back(); }
       .subscribe();
   }
 
+  ngOnDestroy(): void {
+    this.tawkChat.hideForNonAdmin();
+  }
 
 
 
@@ -447,9 +456,9 @@ if (/^\/admin-dashboard\/my-certificate\/?$/.test(path)) {
     this.searchOpen.set(false);
   }
 
-  logout(): void {
+   logout(): void {
     this.auth.logout();
-    void this.router.navigate(['/auth']);
+    void this.router.navigate(['/auth'], { queryParams: { view: 'login' }, replaceUrl: true });
   }
 
   // ---------- header: notifications panel ----------

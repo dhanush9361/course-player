@@ -236,7 +236,8 @@ export class AuthService {
     };
   }
 
-  private startSession(response: LoginResponse, rememberMe: boolean): void {
+    private startSession(response: LoginResponse, rememberMe: boolean): void {
+    this.tokenStorage.clear(); // pazhaya token-ah mudhalla remove pannum
     this.tokenStorage.save(response.token, response.user, rememberMe);
     this.user.set(response.user);
   }
@@ -450,11 +451,12 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
 
   return next(req).pipe(
     catchError((error) => {
+      
       // Login/signup request-ku 401 normal (wrong password), so skip pannrom.
       const isAuthCall = request.url.includes('/api/auth/login') ||
         request.url.includes('/api/auth/signup') ||
         request.url.includes('/api/auth/2fa/login');
-      if (error?.status === 401 && token && !isAuthCall) {
+            if (error?.status === 401 && token && token === tokenStorage.getToken() && !isAuthCall) {
         tokenStorage.clear();
         void router.navigate(['/auth'], { queryParams: { view: 'login' } });
       }

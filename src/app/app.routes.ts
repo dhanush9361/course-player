@@ -14,6 +14,7 @@ import {
 import { COURSE_ACCESS } from './config/admin-menu';
 import { FEATURE, MENU } from './services/auth';
 import type { SettingsMenu } from './profile/settings/settings-menu/settings-menu';
+import type { DripScheduling } from './course-module/organize-sections/drip-scheduling/drip-scheduling';
 
 // /vativa-home/services: opens the home page, then scrolls to the Our Services section.
 const scrollToServices: CanActivateFn = () => {
@@ -412,6 +413,19 @@ export const routes: Routes = [
             (m) => m.CourseManagement,
           ),
         title: 'Organize Modules',
+      },
+
+      // Organize Modules -> Drip Scheduling
+      {
+        path: 'courses/:courseId/organize/drip-scheduling',
+        canActivate: [featureGuard([FEATURE.COURSE_ORGANIZE, 'update'])],
+        loadComponent: () =>
+          import('./course-module/organize-sections/drip-scheduling/drip-scheduling').then(
+            (m) => m.DripScheduling,
+          ),
+        // asks before leaving with unsaved changes
+        canDeactivate: [(page: DripScheduling) => page.canDeactivate()],
+        title: 'Drip Scheduling',
       },
 
       // Organize page -> Add Activity -> Certificate: the design + validity of ONE course's certificate

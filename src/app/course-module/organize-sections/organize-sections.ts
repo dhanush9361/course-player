@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import {
   AfterViewInit,
   Component,
@@ -67,7 +68,7 @@ export interface SectionActivity {
   selector: 'app-organize-sections',
   // CHANGED: block host so the fitted height (see updateFit) applies to the root element
   host: { class: 'block' },
-  imports: [MultimediaUpload, EbookStartModal],
+  imports: [MultimediaUpload, EbookStartModal, RouterLink],
   templateUrl: './organize-sections.html',
   styleUrl: './organize-sections.css',
 })

@@ -19,6 +19,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { EMPTY, forkJoin, of, timer } from 'rxjs';
 import { catchError, filter, switchMap } from 'rxjs/operators';
 
+
 import { Section, SectionManagementService } from '../../services/Section management.service';
 import { MultimediaManagementService } from '../../services/multimedia-management.service';
 import { EbookManagementService } from '../../services/ebook-management.service';
@@ -36,6 +37,7 @@ import { EbookSummary } from '../ebook/ebook-api.model';
 import { Section as EbookPage } from '../ebook/models';
 import { EbookReader } from '../ebook/ebook-reader/ebook-reader';
 import { activityOrderKey, applyActivityOrder, readActivityOrder } from '../activity-order';
+import { QuickNotes } from './quick-notes/quick-notes';
 
 type ViewMode = 'desktop' | 'tablet' | 'mobile';
 type TabKind = 'Ebook' | 'Multimedia' | 'Question Bank';
@@ -68,7 +70,7 @@ const OFFICE_EXTENSIONS: ReadonlySet<string> = new Set(['docx', 'pptx', 'xlsx'])
 
 @Component({
   selector: 'app-course-content-viewer',
-  imports: [QuizAttemptPage, EbookReader],
+  imports: [QuizAttemptPage, EbookReader, QuickNotes], 
   host: { class: 'block' },
   templateUrl: './course-content-viewer.html',
   styleUrl: './course-content-viewer.css',
